@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111c1a" />
+    <title>Vendly — Smart Vending Machine</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Vendly home">
+          <span class="brand-mark" aria-hidden="true">V</span>
+          <span>VENDLY</span>
+        </a>
+        <div class="machine-status"><span></span> Machine ready</div>
+      </header>
+
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">SMART VENDING · VM–01</p>
+          <h1 id="page-title">Pick a favorite.<br /><em>We’ll handle the change.</em></h1>
+        </div>
+        <ol class="how-to" aria-label="How to use the vending machine">
+          <li><span>1</span> Add coins</li>
+          <li><span>2</span> Choose an item</li>
+          <li><span>3</span> Collect below</li>
+        </ol>
+      </section>
+
+      <section class="machine-layout">
+        <div class="products-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">SELECTION</p>
+              <h2>Choose your item</h2>
+            </div>
+            <span id="stockSummary" class="stock-summary">11 items available</span>
+          </div>
+          <div id="productGrid" class="product-grid" aria-label="Available products"></div>
+
+          <div id="tray" class="collection-tray" aria-live="polite">
+            <div class="tray-content">
+              <div id="trayIcon" class="tray-icon" aria-hidden="true">↓</div>
+              <div>
+                <p class="tray-label">COLLECTION TRAY</p>
+                <p id="trayText">Your item will appear here</p>
+              </div>
+            </div>
+            <div id="trayActions" class="tray-actions" hidden>
+              <button id="collectButton" class="tray-action primary" type="button">Collect item</button>
+              <button id="keepChangeButton" class="tray-action secondary" type="button" hidden>Keep change as balance</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="payment-panel" aria-label="Payment controls">
+          <div class="display" aria-live="polite">
+            <div class="display-topline">
+              <span>YOUR BALANCE</span>
+              <span class="display-ready"><i></i> READY</span>
+            </div>
+            <p id="balance" class="balance">$0.00</p>
+            <div id="message" class="message">Insert coins to begin.</div>
+          </div>
+
+          <div class="coin-section">
+            <div class="coin-heading">
+              <div>
+                <p class="eyebrow">PAYMENT</p>
+                <h2>Add coins</h2>
+              </div>
+              <span>Click a coin</span>
+            </div>
+            <div id="coinButtons" class="coin-grid" aria-label="Coins">
+              <button class="coin coin-copper" data-value="10" aria-label="Insert 10 cents"><b>10</b><small>¢</small></button>
+              <button class="coin coin-copper" data-value="20" aria-label="Insert 20 cents"><b>20</b><small>¢</small></button>
+              <button class="coin coin-silver" data-value="50" aria-label="Insert 50 cents"><b>50</b><small>¢</small></button>
+              <button class="coin coin-gold" data-value="100" aria-label="Insert 1 dollar"><b>1</b><small>$</small></button>
+              <button class="coin coin-gold" data-value="200" aria-label="Insert 2 dollars"><b>2</b><small>$</small></button>
+            </div>
+          </div>
+
+          <button id="cancelButton" class="cancel-button" type="button">
+            <span>Cancel &amp; refund</span><span aria-hidden="true">↩</span>
+          </button>
+
+          <div class="activity">
+            <div class="activity-heading">
+              <h3>Activity</h3>
+              <button id="resetButton" type="button">Reset demo</button>
+            </div>
+            <ul id="activityLog" aria-live="polite">
+              <li class="empty-log">No transactions yet</li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
